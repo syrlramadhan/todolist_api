@@ -1,7 +1,7 @@
 package dto
 
 type TodoListRequest struct {
-	Title       int    `json:"title"`
+	Title       string `json:"title"`
 	Description string `json:"description"`
 	Completed   bool   `json:"completed"`
 }

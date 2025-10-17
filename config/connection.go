@@ -2,6 +2,7 @@ package config
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 	"time"
 
@@ -24,6 +25,8 @@ func ConnectToDatabase() (*sql.DB, error) {
 	db.SetConnMaxLifetime(time.Minute * 3)
 	db.SetMaxOpenConns(10)
 	db.SetMaxIdleConns(10)
+
+	fmt.Println("koneksi ke database berhasil")
 
 	return db, nil
 }
