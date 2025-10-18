@@ -6,9 +6,9 @@ import (
 
 	"github.com/julienschmidt/httprouter"
 	"github.com/syrlramadhan/todolist_api/config"
-	// "github.com/syrlramadhan/todolist_api/controllers"
-	// "github.com/syrlramadhan/todolist_api/repositories"
-	// "github.com/syrlramadhan/todolist_api/services"
+	"github.com/syrlramadhan/todolist_api/controllers"
+	"github.com/syrlramadhan/todolist_api/repositories"
+	"github.com/syrlramadhan/todolist_api/services"
 )
 
 func main() {
@@ -21,9 +21,16 @@ func main() {
 
 	router := httprouter.New()
 
-	// todolistRepo := repositories.NewTodoListRepository()
-	// todolistService := services.NewTodoListService(todolistRepo)
-	// todolistController := controllers.NewTodoListController(todolistService)
+	todolistRepo := repositories.NewTodoListRepository()
+	todolistService := services.NewTodoListService(todolistRepo, db)
+	todolistController := controllers.NewTodoListController(todolistService)
+
+	// TodoList endpoints
+	router.POST("/api/todolist", todolistController.Create)
+	router.GET("/api/todolist", todolistController.GetAll)
+	router.GET("/api/todolist/:id", todolistController.GetById)
+	router.PUT("/api/todolist/:id", todolistController.Update)
+	router.DELETE("/api/todolist/:id", todolistController.Delete)
 
 	port := "8080"
 

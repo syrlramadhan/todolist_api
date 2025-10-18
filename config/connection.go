@@ -26,7 +26,7 @@ func ConnectToDatabase() (*sql.DB, error) {
 	db.SetMaxOpenConns(10)
 	db.SetMaxIdleConns(10)
 
-	fmt.Println("koneksi ke database berhasil")
+	fmt.Println("Koneksi berhasil!")
 
 	return db, nil
 }
